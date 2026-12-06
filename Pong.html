@@ -17,6 +17,9 @@
       display: block;
       margin: 20px auto;
       border: 2px solid #00ff00;
+      max-width: calc(100% - 20px);
+      height: auto;
+      touch-action: none;
     }
   </style>
 </head>
@@ -40,9 +43,7 @@
    <span>STATUS: ONLINE</span>
 
   <h1>PONG</h1>
-  <p>Player: W / S keys</p>
-
-  <canvas id="pong" width="800" height="400"></canvas>
+  <p>Player: W / S keys, or drag your finger on the game</p>
 
   <script src="PongGamePlay.js"></script>
 </body>

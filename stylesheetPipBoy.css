@@ -9,8 +9,8 @@ body {
   margin: 0;
   background: black;
   color: #00ff66;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
+  overflow-x: hidden;
   font-size: 15pt;
 }
 
@@ -61,7 +61,7 @@ body::after {
 /* MAIN PIPBOY */
 #pipboy {
   padding: 20px;
-  height: 100vh;
+  min-height: 100vh;
   animation: flicker 0.15s infinite;
   /* START INVISIBLE */
   opacity: 0;
@@ -119,8 +119,9 @@ body::after {
 }
 
 #pipboy {
+  box-sizing: border-box;
   padding: 20px;
-  height: 100vh;
+  min-height: 100vh;
     animation: flicker 0.15s infinite;
     /*START INVISIBLE*/
     opacity: 0;
@@ -142,4 +143,31 @@ a {
   font-style: italic;
 }
 
+/* MOBILE */
+@media (max-width: 600px) {
+  #pipboy {
+    padding: 16px;
+  }
 
+  .pipboy-loader,
+  .progress-bar {
+    width: 80vw;
+  }
+
+  .tabs button {
+    flex: 1;
+    padding: 12px 0;
+  }
+
+  .profile-pic {
+    display: block;
+    float: none;
+    max-height: 160px;
+    margin: 0 auto 16px;
+  }
+
+  .tab-content p,
+  .tab-content li {
+    line-height: 1.5;
+  }
+}

@@ -36,6 +36,17 @@ const keys = {};
 document.addEventListener("keydown", (e) => keys[e.key] = true);
 document.addEventListener("keyup", (e) => keys[e.key] = false);
 
+// Touch controls: move the paddle to wherever the finger is
+function handleTouch(e) {
+  e.preventDefault();
+  const rect = canvas.getBoundingClientRect();
+  const touchY = (e.touches[0].clientY - rect.top) * (canvas.height / rect.height);
+  player.y = Math.max(0, Math.min(canvas.height - player.height, touchY - player.height / 2));
+}
+
+canvas.addEventListener("touchstart", handleTouch, { passive: false });
+canvas.addEventListener("touchmove", handleTouch, { passive: false });
+
 // Draw functions
 function drawRect(x, y, w, h, color) {
   ctx.fillStyle = color;
